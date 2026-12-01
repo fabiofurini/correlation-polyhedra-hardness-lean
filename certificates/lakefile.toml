@@ -1,0 +1,16 @@
+name = "JogoCertificates"
+version = "1.0.0"
+defaultTargets = ["ConeCertificate"]
+
+[[require]]
+name = "JogoEWCD"
+path = ".."
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "ConeCertificate"
+roots = ["Support", "Minor", "CramerBound", "ShortCertificate", "ConeCertificate", "SerializedCertificate", "PolytopeCertificate", "FCCConstruction", "FCCProduct", "GaugeGraph", "GaugeCertificate", "GaugeExecutable", "FCCMembership", "LiftingCertificate", "CorrelationMapsField", "CorrelationCone", "DiagonalDominance", "ExtensionComplexity"]
