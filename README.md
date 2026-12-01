@@ -199,3 +199,7 @@ A formal proof guarantees that the Lean statements follow from the axioms. What 
 | [`AxiomCheck.lean`](certificates/AxiomCheck.lean) | Axiom audit of every declaration |
 
 </details>
+
+## License
+
+The Lean code and documentation in this repository are released under the [Apache License 2.0](LICENSE), the license of Lean and mathlib. Copyright 2026 A. Caprara, F. Furini, C. Gentile, L. Liberti, A. Lodi.
