@@ -2,7 +2,7 @@
 
 [![verify](https://github.com/fabiofurini/correlation-polyhedra-hardness-lean/actions/workflows/verify.yml/badge.svg)](https://github.com/fabiofurini/correlation-polyhedra-hardness-lean/actions/workflows/verify.yml)
 
-This repository contains machine-checked proofs of **every numbered result** of the paper
+This repository contains machine-checked proofs of **all the results** of the paper
 
 > A. Caprara, F. Furini, C. Gentile, L. Liberti, A. Lodi.
 > **Hardness of some decision problems over correlation polyhedra.**
