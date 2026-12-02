@@ -136,7 +136,7 @@ A formal proof guarantees that the Lean statements follow from the axioms. What 
    - the output bounds, including those behind strong NP-completeness;
    - the polynomial-size certificates for membership in NP;
    - the argument of Sect. 1.3 that real and rational coefficients give the same answers.
-5. **That the Lean statements say what the paper says.** Rational matrices are integer numerators over a positive common denominator. Negative entries are rejected, and the answer does not depend on the denominator. The polyhedra are defined with real coefficients, as in the paper. [`FORMALIZATION.md`](FORMALIZATION.md) states the scope result by result. It is based on an independent semantic audit of every statement against the paper, and it lists the few remarks that are not formalized because the proofs do not use them.
+5. **That the Lean statements say what the paper says.** Rational matrices are integer numerators over a positive common denominator. Negative entries are rejected, and the answer does not depend on the denominator. The polyhedra are defined with real coefficients, as in the paper. [`FORMALIZATION.md`](FORMALIZATION.md) states the scope result by result. It is based on an independent semantic audit of every statement against the paper.
 
 ## Index of all files
 
