@@ -2,12 +2,12 @@
 
 [![verify](https://github.com/fabiofurini/correlation-polyhedra-hardness-lean/actions/workflows/verify.yml/badge.svg)](https://github.com/fabiofurini/correlation-polyhedra-hardness-lean/actions/workflows/verify.yml)
 
-This repository contains a complete, machine-checked proof of **every numbered result** of the paper
+This repository contains machine-checked proofs of **every numbered result** of the paper
 
 > A. Caprara, F. Furini, C. Gentile, L. Liberti, A. Lodi.
 > **Hardness of some decision problems over correlation polyhedra.**
 
-The paper cites this repository as the container of its Lean proofs. Theorem, proposition and corollary numbers below are those of the paper.
+The paper cites this repository as the container of its Lean proofs. Theorem, proposition and corollary numbers below are those of the paper. The exact scope of the verification (rational inputs and coefficients, cost accounting, external results) is stated in [Scope of the verification](FORMALIZATION.md#scope-of-the-verification).
 
 The proofs are written in [Lean 4](https://lean-lang.org/), a proof assistant whose kernel checks every step, using the [mathlib](https://github.com/leanprover-community/mathlib4) library. You do not need to know Lean to re-run the check: one script does everything.
 
@@ -54,19 +54,21 @@ Click a statement to open the file at the line where it is stated; the proof fol
 | Lemma 1.1 (correlation gauge) | [`Jogo.Gauge.polyEquivalence`](Gauge.lean#L13) | [`Gauge.lean`](Gauge.lean) |
 | Theorem 2.1 (Problem 1: membership in the correlation cone) | [`Jogo.Lifting.thm21`](Lifting.lean#L189)<br>[`Jogo.Lifting.thm21Support`](Lifting.lean#L178)<br>[`Jogo.Lifting.problem1InNP`](certificates/LiftingCertificate.lean#L13) | [`Lifting.lean`](Lifting.lean), [`certificates/LiftingCertificate.lean`](certificates/LiftingCertificate.lean) |
 | FCC belongs to NP (Sect. 2.1) | [`Jogo.FCC.fccInNP`](certificates/FCCMembership.lean#L331) | [`certificates/FCCMembership.lean`](certificates/FCCMembership.lean) |
-| Proposition 2.2 (FCC is NP-hard) | [`Jogo.FCC.cliqueIffProductCover`](certificates/FCCProduct.lean#L177)<br>[`Jogo.FCC.normalize`](CutPolyhedra.lean#L216) | [`certificates/FCCProduct.lean`](certificates/FCCProduct.lean), [`FractionalClique.lean`](FractionalClique.lean) |
+| Proposition 2.2 (FCC is NP-hard) | [`Jogo.FCC.cliqueIffProductCover`](certificates/FCCProduct.lean#L177)<br>[`Jogo.FCC.normalize`](FractionalClique.lean#L93) | [`certificates/FCCProduct.lean`](certificates/FCCProduct.lean), [`FractionalClique.lean`](FractionalClique.lean) |
 | Theorem 2.3 (cone membership with 0–1 off-diagonal entries) | [`Jogo.FCC.structuredReduction`](certificates/FCCConstruction.lean#L208)<br>[`Jogo.FCC.structuredCliqueCheck`](certificates/FCCProduct.lean#L307) | [`certificates/FCCConstruction.lean`](certificates/FCCConstruction.lean), [`certificates/FCCProduct.lean`](certificates/FCCProduct.lean) |
-| Theorem 2.4 and Appendix A (EWCD is NP-hard) | [`Jogo.X3C.exactCoverIffCone`](Inverse.lean#L122)<br>[`Jogo.X3C.exactCoverToCone`](Forward.lean#L117)<br>[`Jogo.X3C.ewcdToExactCover`](Inverse.lean#L75) | [`Gadget.lean`](Gadget.lean), [`GadgetBudget.lean`](GadgetBudget.lean), [`GlobalCover.lean`](GlobalCover.lean), [`GadgetGraph.lean`](GadgetGraph.lean), [`Assemble.lean`](Assemble.lean), [`Forward.lean`](Forward.lean), [`InverseEdges.lean`](InverseEdges.lean), [`Projection.lean`](Projection.lean), [`Assign.lean`](Assign.lean), [`Inverse.lean`](Inverse.lean) |
+| Theorem 2.4 and Appendix A (EWCD is NP-hard) | [`Jogo.X3C.exactCoverIffCone`](Inverse.lean#L122)<br>[`Jogo.X3C.exactCoverToCone`](Forward.lean#L117)<br>[`Jogo.X3C.ewcdToExactCover`](Inverse.lean#L75)<br>[`Jogo.X3C.thm24`](UnitWeight.lean#L146) (unit weights, K₄-free)<br>[`Jogo.X3C.coneTargetBounds`](UnitWeight.lean#L204) | [`Gadget.lean`](Gadget.lean), [`GadgetBudget.lean`](GadgetBudget.lean), [`GlobalCover.lean`](GlobalCover.lean), [`GadgetGraph.lean`](GadgetGraph.lean), [`Assemble.lean`](Assemble.lean), [`Forward.lean`](Forward.lean), [`InverseEdges.lean`](InverseEdges.lean), [`Projection.lean`](Projection.lean), [`Assign.lean`](Assign.lean), [`Inverse.lean`](Inverse.lean), [`UnitWeight.lean`](UnitWeight.lean) |
 | Theorem 2.5 (Problem 2: Carathéodory number in the cone) | [`Jogo.decision_iff`](Reduction.lean#L109)<br>[`Jogo.optimum`](Reduction.lean#L190)<br>[`Jogo.Serialized.serializedReduction`](UniformCost.lean#L166)<br>[`Jogo.shortBinaryCertificate`](certificates/ConeCertificate.lean#L95) | [`Reduction.lean`](Reduction.lean), [`Generators.lean`](Generators.lean), [`UniformReduction.lean`](UniformReduction.lean), [`UniformCost.lean`](UniformCost.lean), [`certificates/ConeCertificate.lean`](certificates/ConeCertificate.lean) |
 | Theorem 2.6 (Problem 4: scaled correlation polytope) | [`Jogo.GaugeGraph.exactCoverIffMass`](certificates/GaugeGraph.lean#L305)<br>[`Jogo.GaugeGraph.cliqueIffScaled`](certificates/GaugeGraph.lean#L417)<br>[`Jogo.GaugeGraph.cliqueIffFixed`](certificates/GaugeGraph.lean#L456)<br>[`Jogo.Gauge.shortGaugeCertificate`](certificates/GaugeCertificate.lean#L9) | [`certificates/GaugeGraph.lean`](certificates/GaugeGraph.lean), [`certificates/GaugeExecutable.lean`](certificates/GaugeExecutable.lean), [`certificates/GaugeCertificate.lean`](certificates/GaugeCertificate.lean) |
 | Theorem 2.7 (Problem 5: Carathéodory number in the polytope) | [`Jogo.Polytope.manuscriptReduction`](Polytope.lean#L141)<br>[`Jogo.Polytope.minimumShift`](Polytope.lean#L147)<br>[`Jogo.Polytope.shortConvexCertificate`](certificates/PolytopeCertificate.lean#L9) | [`Polytope.lean`](Polytope.lean), [`BinaryPolytope.lean`](BinaryPolytope.lean), [`certificates/PolytopeCertificate.lean`](certificates/PolytopeCertificate.lean) |
-| Corollary 2.8 (normalized correlation polytope) | [`Jogo.Lifting.cor28`](Lifting.lean#L250)<br>[`Jogo.Lifting.liftCoincide`](Lifting.lean#L274)<br>[`Jogo.Lifting.normalizedX3C`](Lifting.lean#L313) | [`Lifting.lean`](Lifting.lean) |
-| Corollary 2.9 (Boolean quadric polytope) | [`Jogo.BQP.bqpIff`](BooleanQuadric.lean#L150)<br>[`Jogo.BQP.bqpInverse`](BooleanQuadric.lean#L164)<br>[`Jogo.FieldMaps.real_corPoly_iff_bqp`](certificates/CorrelationMapsField.lean#L444) | [`BooleanQuadric.lean`](BooleanQuadric.lean), [`certificates/CorrelationMapsField.lean`](certificates/CorrelationMapsField.lean) |
-| Corollary 2.10 (cut polytope and cut cone) | [`Jogo.Cut.polyIff`](CutPolyhedra.lean#L276)<br>[`Jogo.Cut.coneIff`](CutPolyhedra.lean#L323)<br>[`Jogo.Cut.scaledIff`](CutPolyhedra.lean#L348)<br>[`Jogo.FieldMaps.real_corCone_iff_cut`](certificates/CorrelationMapsField.lean#L438) | [`CutPolyhedra.lean`](CutPolyhedra.lean), [`certificates/CorrelationMapsField.lean`](certificates/CorrelationMapsField.lean) |
+| Corollary 2.8 (normalized correlation polytope) | [`Jogo.Lifting.cor28`](Lifting.lean#L250)<br>[`Jogo.Lifting.liftCoincide`](Lifting.lean#L274)<br>[`Jogo.Lifting.normalizedX3C`](Lifting.lean#L313)<br>[`Jogo.Lifting.nfeasibleIffShort`](certificates/NormalizedCertificate.lean#L128) (NP, any input) | [`Lifting.lean`](Lifting.lean), [`certificates/NormalizedCertificate.lean`](certificates/NormalizedCertificate.lean) |
+| Corollary 2.9 (Boolean quadric polytope) | [`Jogo.BQP.bqpIff`](BooleanQuadric.lean#L150)<br>[`Jogo.BQP.bqpInverse`](BooleanQuadric.lean#L164)<br>[`Jogo.FieldMaps.real_corPoly_iff_bqp`](certificates/CorrelationMapsField.lean#L444)<br>[`Jogo.RelatedNP.bqpCertificate`](certificates/RelatedPolyhedraNP.lean#L73) (NP)<br>[`Jogo.RelatedNP.bqpX3C`](certificates/RelatedPolyhedraNP.lean#L313) | [`BooleanQuadric.lean`](BooleanQuadric.lean), [`certificates/CorrelationMapsField.lean`](certificates/CorrelationMapsField.lean), [`certificates/RelatedPolyhedraNP.lean`](certificates/RelatedPolyhedraNP.lean) |
+| Corollary 2.10 (cut polytope and cut cone) | [`Jogo.Cut.polyIff`](CutPolyhedra.lean#L276)<br>[`Jogo.Cut.coneIff`](CutPolyhedra.lean#L323)<br>[`Jogo.Cut.scaledIff`](CutPolyhedra.lean#L348)<br>[`Jogo.FieldMaps.real_corCone_iff_cut`](certificates/CorrelationMapsField.lean#L438)<br>[`Jogo.RelatedNP.cutPolyCertificate`](certificates/RelatedPolyhedraNP.lean#L141) (NP)<br>[`Jogo.RelatedNP.cutConeCertificate`](certificates/RelatedPolyhedraNP.lean#L184)<br>[`Jogo.RelatedNP.cutConeFCC`](certificates/RelatedPolyhedraNP.lean#L279) | [`CutPolyhedra.lean`](CutPolyhedra.lean), [`certificates/CorrelationMapsField.lean`](certificates/CorrelationMapsField.lean), [`certificates/RelatedPolyhedraNP.lean`](certificates/RelatedPolyhedraNP.lean) |
 | Proposition 3.1 (complete positivity) | [`Jogo.PolyCases.prop_cp`](certificates/CorrelationCone.lean#L88)<br>[`Jogo.PolyCases.cpExample_spec`](certificates/CorrelationCone.lean#L101) | [`certificates/CorrelationCone.lean`](certificates/CorrelationCone.lean) |
-| Proposition 3.2 (diagonally dominant matrices) | [`Jogo.PolyCases.gaugeIdentity`](certificates/DiagonalDominance.lean#L181)<br>[`Jogo.PolyCases.dominantFeasible`](certificates/DiagonalDominance.lean#L382)<br>[`Jogo.PolyCases.dominantGauge`](certificates/DiagonalDominance.lean#L396) | [`certificates/DiagonalDominance.lean`](certificates/DiagonalDominance.lean) |
+| Proposition 3.2 (diagonally dominant matrices) | [`Jogo.PolyCases.gaugeIdentity`](certificates/DiagonalDominance.lean#L181)<br>[`Jogo.PolyCases.dominantFeasible`](certificates/DiagonalDominance.lean#L382)<br>[`Jogo.PolyCases.dominantGauge`](certificates/DiagonalDominance.lean#L396)<br>[`Jogo.PolyCases.realDominant`](certificates/DiagonalDominanceReal.lean#L253) (over ℝ) | [`certificates/DiagonalDominance.lean`](certificates/DiagonalDominance.lean), [`certificates/DiagonalDominanceReal.lean`](certificates/DiagonalDominanceReal.lean) |
 | Corollary 3.3 (gauge vs. support) | [`Jogo.PolyCases.ewcdDominant`](certificates/DiagonalDominance.lean#L470)<br>[`Jogo.PolyCases.ewcdGauge`](certificates/DiagonalDominance.lean#L480)<br>[`Jogo.PolyCases.ewcdHardness`](certificates/DiagonalDominance.lean#L508) | [`certificates/DiagonalDominance.lean`](certificates/DiagonalDominance.lean) |
 | Theorem 3.4 (extension complexity of the cone) | [`Jogo.XC.cone_extension_complexity`](certificates/ExtensionComplexity.lean#L636)<br>[`Jogo.XC.corSection_eq`](certificates/ExtensionComplexity.lean#L485)<br>[`Jogo.XC.KaibelWeltge`](certificates/ExtensionComplexity.lean#L604) (hypothesis) | [`certificates/ExtensionComplexity.lean`](certificates/ExtensionComplexity.lean) |
+| Strong NP-completeness (paragraph after Theorem 2.7) | [`Jogo.FCC.problem1Bounds`](certificates/StrongBounds.lean#L17)<br>[`Jogo.Serialized.problem2Bounds`](UnitWeight.lean#L299)<br>[`Jogo.GaugeGraph.problem4VariableBounds`](certificates/StrongBounds.lean#L90)<br>[`Jogo.GaugeGraph.problem4FixedBounds`](certificates/StrongBounds.lean#L105)<br>[`Jogo.Polytope.problem5Bounds`](UnitWeight.lean#L340) | [`certificates/StrongBounds.lean`](certificates/StrongBounds.lean), [`UnitWeight.lean`](UnitWeight.lean) |
+| Rational inputs (Sect. 1.3): negative entries, choice of denominator, budget 0 | [`Jogo.Representation.negative_rejected`](Representation.lean#L66)<br>[`Jogo.Representation.poly_repr`](Representation.lean#L191)<br>[`Jogo.Representation.cone_budget_zero`](Representation.lean#L210) | [`Representation.lean`](Representation.lean) |
 | Numerical examples of the paper | `Jogo.MapExamples.*` | [`MapExamples.lean`](MapExamples.lean) |
 
 A guide to every file is at the [end of this page](#index-of-all-files).
@@ -86,7 +88,7 @@ A guide to every file is at the [end of this page](#index-of-all-files).
 The audit in step 5 prints a line like
 
 ```
-AXIOMCHECK constants=2152 axioms_used=[Quot.sound, Classical.choice, propext] bad_count=0 bad=[]
+AXIOMCHECK constants=2341 axioms_used=[Quot.sound, Classical.choice, propext] bad_count=0 bad=[]
 ```
 
 **Requirements:** macOS or Linux (on Windows, use WSL), `git`, `curl`, an internet connection and about 6 GB of disk space (mostly mathlib). **Time:** about 20–40 minutes the first time, mostly downloads; later runs take a few minutes.
@@ -123,9 +125,16 @@ A formal proof guarantees that the Lean statements follow from the axioms. What 
    - Exact Cover by 3-Sets and Clique are NP-complete (Karp; Garey and Johnson);
    - membership in the correlation polytope is NP-hard (Pitowsky);
    - the extension complexity of the correlation polytope grows exponentially (Kaibel and Weltge). Theorem 3.4 is proved assuming this bound, stated as the explicit hypothesis [`KaibelWeltge`](certificates/ExtensionComplexity.lean#L604).
+4. **Two standard facts used as in the paper, not formalized.**
+   - For rational inputs, real and rational decomposition coefficients give the same answers (Sect. 1.3 of the paper). The computational statements are proved with rational coefficients.
+   - Polynomial running time. Lean proves polynomial bounds on the size of every output and on the certificates. For the main reductions, the bit operations are counted in explicit schedules that are written as definitions, not derived from a machine model. There is no formal Turing machine or formal definition of NP.
 
-   Everything the paper proves on top of these results is checked: the reductions in both directions, the promise conditions, the polynomial size of the outputs and the polynomial-size certificates for membership in NP.
-4. **That the Lean statements say what the paper says.** Rational matrices are represented by integer numerators over a positive common denominator, and decomposition budgets count list entries. [`FORMALIZATION.md`](FORMALIZATION.md) explains the representation of each result. It also lists the few points left out on purpose; they are remarks that the proofs do not use.
+   Everything the paper proves on top of these results is checked:
+   - the reductions in both directions, with the exact thresholds;
+   - the promise on every valid instance, YES and NO;
+   - the output bounds, including those behind strong NP-completeness;
+   - the polynomial-size certificates for membership in NP.
+5. **That the Lean statements say what the paper says.** Rational matrices are integer numerators over a positive common denominator. Negative entries are rejected, and the answer does not depend on the denominator. Decomposition budgets count list entries. [`FORMALIZATION.md`](FORMALIZATION.md) states the scope result by result. It is based on an independent semantic audit of every statement against the paper, and it lists the few remarks that are not formalized because the proofs do not use them.
 
 ## Index of all files
 
@@ -181,6 +190,8 @@ A formal proof guarantees that the Lean statements follow from the axioms. What 
 | [`BooleanQuadric.lean`](BooleanQuadric.lean) | Corollary 2.9 |
 | [`CutPolyhedra.lean`](CutPolyhedra.lean) | Corollary 2.10 |
 | [`MapExamples.lean`](MapExamples.lean) | All numerical examples of the paper |
+| [`UnitWeight.lean`](UnitWeight.lean) | Theorem 2.4: unit weights and K₄-freeness of the global graph; bounds behind strong NP-completeness for Problems 2 and 5 |
+| [`Representation.lean`](Representation.lean) | Arbitrary rational inputs: negative entries, choice of denominator, budget 0 |
 
 **certificates/ (uses mathlib)**
 
@@ -196,6 +207,10 @@ A formal proof guarantees that the Lean statements follow from the axioms. What 
 | [`CorrelationCone.lean`](certificates/CorrelationCone.lean) | Proposition 3.1 |
 | [`DiagonalDominance.lean`](certificates/DiagonalDominance.lean) | Proposition 3.2 and Corollary 3.3 |
 | [`ExtensionComplexity.lean`](certificates/ExtensionComplexity.lean) | Theorem 3.4 |
+| [`StrongBounds.lean`](certificates/StrongBounds.lean) | Bounds behind strong NP-completeness for Problems 1 and 4 |
+| [`NormalizedCertificate.lean`](certificates/NormalizedCertificate.lean) | Corollary 2.8: NP membership of the normalized polytope for any input |
+| [`RelatedPolyhedraNP.lean`](certificates/RelatedPolyhedraNP.lean) | Corollaries 2.9 and 2.10: NP membership for any input point, hardness compositions |
+| [`DiagonalDominanceReal.lean`](certificates/DiagonalDominanceReal.lean) | Proposition 3.2 over the reals |
 | [`AxiomCheck.lean`](certificates/AxiomCheck.lean) | Axiom audit of every declaration |
 
 </details>

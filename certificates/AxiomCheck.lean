@@ -28,6 +28,8 @@ import Lifting
 import BooleanQuadric
 import CutPolyhedra
 import MapExamples
+import UnitWeight
+import Representation
 import Support
 import Minor
 import CramerBound
@@ -46,10 +48,14 @@ import CorrelationMapsField
 import CorrelationCone
 import DiagonalDominance
 import ExtensionComplexity
+import StrongBounds
+import NormalizedCertificate
+import DiagonalDominanceReal
+import RelatedPolyhedraNP
 open Lean Elab Command in
 #eval show CommandElabM Unit from do
   let env ← getEnv
-  let roots : List Name := [`JogoDegree, `Reduction, `Generators, `Construction, `Gadget, `GadgetBudget, `Verifier, `GlobalCover, `GadgetGraph, `DeterminantBits, `BinaryArithmetic, `Assemble, `Forward, `InverseEdges, `Projection, `Assign, `Inverse, `BinaryVerifier, `BitCost, `BinaryConstruction, `UniformReduction, `UniformCost, `Polytope, `BinaryPolytope, `FractionalClique, `Gauge, `Lifting, `BooleanQuadric, `CutPolyhedra, `MapExamples, `Support, `Minor, `CramerBound, `ShortCertificate, `ConeCertificate, `SerializedCertificate, `PolytopeCertificate, `FCCConstruction, `FCCProduct, `GaugeGraph, `GaugeCertificate, `GaugeExecutable, `FCCMembership, `LiftingCertificate, `CorrelationMapsField, `CorrelationCone, `DiagonalDominance, `ExtensionComplexity]
+  let roots : List Name := [`JogoDegree, `Reduction, `Generators, `Construction, `Gadget, `GadgetBudget, `Verifier, `GlobalCover, `GadgetGraph, `DeterminantBits, `BinaryArithmetic, `Assemble, `Forward, `InverseEdges, `Projection, `Assign, `Inverse, `BinaryVerifier, `BitCost, `BinaryConstruction, `UniformReduction, `UniformCost, `Polytope, `BinaryPolytope, `FractionalClique, `Gauge, `Lifting, `BooleanQuadric, `CutPolyhedra, `MapExamples, `UnitWeight, `Representation, `Support, `Minor, `CramerBound, `ShortCertificate, `ConeCertificate, `SerializedCertificate, `PolytopeCertificate, `FCCConstruction, `FCCProduct, `GaugeGraph, `GaugeCertificate, `GaugeExecutable, `FCCMembership, `LiftingCertificate, `CorrelationMapsField, `CorrelationCone, `DiagonalDominance, `ExtensionComplexity, `StrongBounds, `NormalizedCertificate, `DiagonalDominanceReal, `RelatedPolyhedraNP]
   let ok : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let mut n := 0
   let mut bad : Array (Name × Name) := #[]

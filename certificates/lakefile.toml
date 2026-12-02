@@ -13,4 +13,4 @@ rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
 
 [[lean_lib]]
 name = "ConeCertificate"
-roots = ["Support", "Minor", "CramerBound", "ShortCertificate", "ConeCertificate", "SerializedCertificate", "PolytopeCertificate", "FCCConstruction", "FCCProduct", "GaugeGraph", "GaugeCertificate", "GaugeExecutable", "FCCMembership", "LiftingCertificate", "CorrelationMapsField", "CorrelationCone", "DiagonalDominance", "ExtensionComplexity"]
+roots = ["Support", "Minor", "CramerBound", "ShortCertificate", "ConeCertificate", "SerializedCertificate", "PolytopeCertificate", "FCCConstruction", "FCCProduct", "GaugeGraph", "GaugeCertificate", "GaugeExecutable", "FCCMembership", "LiftingCertificate", "CorrelationMapsField", "CorrelationCone", "DiagonalDominance", "ExtensionComplexity", "StrongBounds", "NormalizedCertificate", "DiagonalDominanceReal", "RelatedPolyhedraNP"]
