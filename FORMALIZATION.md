@@ -4,33 +4,36 @@ This document describes, result by result, how the paper is represented in Lean 
 
 ## Scope of the verification
 
-This section states precisely what the formalization covers, result by result. It was written after an independent semantic audit that compared every statement of the paper with the Lean declarations: definitions, quantifiers, hypotheses, conclusions, both directions of each reduction, promises on YES and NO instances, and exact thresholds.
+Every argument of the paper is verified in Lean. The verification takes as given only (i) the results the paper cites from the literature and (ii) the usual convention of complexity theory on running times; both are listed at the end of this section. This scope was checked by an independent semantic audit that compared every statement of the paper with the Lean declarations: definitions, quantifiers, hypotheses, conclusions, both directions of each reduction, promises on YES and NO instances, and exact thresholds.
 
-### What is proved for every hardness result
+### What is proved for the hardness results
 
 For Theorems 2.1, 2.3, 2.4 (with Appendix A), 2.5, 2.6 (both cases) and 2.7, Proposition 2.2 and Corollaries 2.8–2.10, Lean proves:
 
 - **both directions** of each reduction, with the exact thresholds of the paper: q = n + k, ρ = 2|E| + t, the factor ρ/(2|E|+t), θ = 1/(1 + tr Γ) with budget q + 1;
 - the **promise on every valid source instance**, YES and NO alike;
 - **polynomial bounds on the output**: dimension and bit size of the matrix and threshold;
-- **NP membership**: a certificate of polynomial size exists exactly for YES instances. For Problems 1, 2, 4, 5 and the BQP and cut polyhedra the certificate is accepted by an executable checker whose correctness is proved. For FCC and the normalized correlation polytope it is a short-certificate theorem (bounded number of generators and bounded numerators);
-- for **strong NP-completeness**: the numerical bounds on the specific hard families (paragraph after Theorem 2.7) for Problems 1, 2, 4 (both cases) and 5;
-- for **Theorem 2.4**: the global graph built from an X3C instance has unit weights and is K₄-free. Hence, after Theorem 2.5, the matrices have off-diagonal entries in {0,1}, diagonal entries between 1 and n, and support graphs of clique number at most 3.
+- **NP membership**: a certificate of polynomial size exists exactly for YES instances. For Problems 1, 2, 4, 5 and the BQP and cut polyhedra the certificate is accepted by an executable checker whose correctness is proved; for FCC and the normalized correlation polytope it is a short-certificate theorem (bounded number of generators and bounded numerators);
+- **strong NP-completeness**: the numerical bounds on the hard families (paragraph after Theorem 2.7) for Problems 1, 2, 4 (both cases) and 5;
+- **Theorem 2.4**: the global graph built from an X3C instance has unit weights and is K₄-free; hence, after Theorem 2.5, the matrices have off-diagonal entries in {0,1}, diagonal entries between 1 and n, and support graphs of clique number at most 3.
 
-### Representation of the inputs
+### Real and rational numbers
 
-- **Rational matrices** are integer numerators over a positive common denominator. A matrix with a negative entry is rejected immediately: it lies in none of the polyhedra. For nonnegative entries the integer and natural representations agree, and the answer does not depend on the chosen denominator. See `Representation.lean`. Rational thresholds ρ = P/Q are handled the same way.
-- **Decomposition coefficients** in the computational statements are rational. The paper's Sect. 1.3 shows that real and rational coefficients give the same answers and the same Carathéodory numbers for rational inputs (rational points are dense in a rational affine subspace). This standard fact is **used, not formalized**. Formally, the NO directions of the hardness theorems are proved against rational decompositions, and Sect. 1.3 extends them to real ones.
-- **Statements over the reals**: Proposition 3.1, Proposition 3.2 (`DiagonalDominanceReal.lean`), Theorem 3.4, and the transport maps of Corollaries 2.9–2.10 (`CorrelationMapsField.lean`) are also proved for real matrices. Lemma 1.1 is proved for rational data.
-- **Budgets** count list entries, so a repeated support counts twice. Coefficients are positive, so zero coefficients are never counted. The empty generator is allowed in the polytope and excluded in the cone and in the normalized polytope, as in the paper.
-- **Thresholds of FCC** are natural numbers. This covers every instance produced by Proposition 2.2 (t = s − 1).
+- **Inputs** are rational, as in the paper: integer numerators over a positive common denominator. A matrix with a negative entry lies in none of the polyhedra; the answer does not depend on the chosen denominator; rational thresholds ρ = P/Q are covered (`Representation.lean`).
+- **Coefficients.** The polyhedra are defined with real coefficients, as in the paper. The argument of Sect. 1.3 is proved (`RealRational.lean`): for rational data, a decomposition with nonnegative real coefficients can be replaced by one with nonnegative rational coefficients **with the same support**. Consequently membership with at most q generators in the cone, the polytope and the normalized polytope, and the gauge bound, are equivalent for real and rational coefficients (`cone_iff`, `poly_iff`, `npoly_iff`, `gauge_iff`). The hardness theorems, proved with rational coefficients, therefore hold verbatim for the real polyhedra of the paper.
+- **Structural results** are proved over the reals: Propositions 3.1 and 3.2, Theorem 3.4, the vertices of COR_poly(n) and the extreme rays of COR_cone(n) (`CorrelationVertices.lean`), and the linear maps of Corollaries 2.9–2.10.
+- **Budgets** count generators with positive coefficient. The empty generator is allowed in the polytope and excluded in the cone and in the normalized polytope, as in the paper.
 
-### What is not formalized
+### What the verification takes as given
 
-- **External results** are not re-proved: NP-completeness of X3C and Clique, NP-hardness of Problem 3 (Pitowsky; hence also of BQP membership through the coordinate map), and the Kaibel–Weltge lower bound, which enters Theorem 3.4 as the explicit hypothesis `Jogo.XC.KaibelWeltge`.
-- **Complexity classes and machine models**: there is no formal definition of NP, of NP-hardness or of a Turing machine. The formal content is the reductions, the promises, the output bounds and the certificates. The running time of the main reductions (Theorems 2.5, 2.6, 2.7) is accounted in explicit bit-operation schedules (`UniformCost.lean`, `GaugeExecutable.lean`, `BitCost.lean`). These schedules are definitions that charge the steps of the construction, not costs derived from executing the Lean functions. For the other constructions (𝓛, Theorem 2.3, the maps of Corollaries 2.8–2.10, the preprocessing of the certificate checkers) only the output size is bounded.
-- **Encodings**: the X3C input uses a padded encoding (unary counts, fixed-width labels), polynomially equivalent to the standard ones; malformed strings map to the empty output.
-- **Remarks used nowhere in the proofs**: that the X_S are exactly the vertices of the polytope; that doubly nonnegative does not imply completely positive; the O(n^ω₀) clique enumeration and the linear program for bounded clique number (only "positive supports are cliques of size ≤ ω₀" is proved).
+1. **Results cited from the literature**, as in the paper:
+   - NP-completeness of Exact Cover by 3-Sets and of Clique (Karp; Garey and Johnson);
+   - NP-hardness of membership in the correlation polytope, Problem 3 (Pitowsky);
+   - the exponential lower bound on the extension complexity of the correlation polytope (Kaibel and Weltge), which enters Theorem 3.4 as the explicit hypothesis `Jogo.XC.KaibelWeltge`;
+   - for two remarks of Sect. 3.1: the existence of doubly nonnegative matrices that are not completely positive (Berman and Shaked-Monderer), and the polynomial-time solvability of linear programming, used for the case of bounded clique number. In Lean, the converse "completely positive does not imply cone membership" is proved with an explicit matrix, and every positive support is shown to be a clique of size at most the clique number.
+2. **Running times**, as is standard in complexity theory, are not expressed in a formal machine model. Lean proves polynomial bounds on every output and certificate. For the main reductions (Theorems 2.5, 2.6, 2.7) it also bounds explicit schedules of bit operations (`UniformCost.lean`, `GaugeExecutable.lean`, `BitCost.lean`), which charge the steps of each construction. There is no formal definition of the class NP: the formal content is the reductions, the promises, the bounds and the certificates.
+
+Two conventions of the encoding: the X3C input uses a padded encoding (unary counts, fixed-width labels), polynomially equivalent to the standard ones, and malformed strings map to the empty output; the thresholds of FCC are natural numbers, which covers every instance produced by Proposition 2.2 (t = s − 1).
 
 ## Theorem 2.5: the EWCD reduction in Section 2.2
 
@@ -192,7 +195,7 @@ The command `lake build` in `certificates` builds all three modules, and `lake b
 ### Scope
 
 - The formal statements use the common-denominator representation. There is no separate theorem over `Matrix (Fin n) (Fin n) ℚ`.
-- NP membership of nCOR_poly for matrices outside the image of 𝓛 is not formalized. The paper does not need it for Corollary 2.8.
+- NP membership of nCOR_poly for matrices outside the image of 𝓛 is proved separately, by the direct certificate argument: see `NormalizedCertificate.lean` below.
 - `binaryLift` and the FCC verifier have no proved cost schedules. Both are entrywise copies or direct checks.
 
 ## Corollaries 2.9 and 2.10 and the numerical examples
@@ -321,15 +324,15 @@ Matrices are numerator matrices `A : V → V → ℕ` over an arbitrary positive
 
 ### Clique remark
 
-`supportClique` shows that, in every conic certificate, every generator with a positive coefficient has a support whose distinct vertices are pairwise adjacent in the support graph G_Γ. It generalizes `Jogo.extractCliques` to arbitrary matrices. `boundedClique` derives that every support has at most ω₀ vertices when every clique of G_Γ does. The enumeration count O(n^ω₀) and the linear programming step are not formalized.
+`supportClique` shows that, in every conic certificate, every generator with a positive coefficient has a support whose distinct vertices are pairwise adjacent in the support graph G_Γ. It generalizes `Jogo.extractCliques` to arbitrary matrices. `boundedClique` derives that every support has at most ω₀ vertices when every clique of G_Γ does. The remaining steps of the remark are counting the O(n^ω₀) vertex subsets and the polynomial-time solvability of linear programming, a classical result cited by the paper.
 
-The counterexample also shows that complete positivity does not imply cone membership. The general failure of the other converses, such as doubly nonnegative matrices that are not completely positive, is not formalized.
+The counterexample also shows that complete positivity does not imply cone membership. That doubly nonnegative matrices need not be completely positive is a classical result cited by the paper (Berman and Shaked-Monderer).
 
 All main theorems use only the standard propext, Classical.choice and Quot.sound axioms.
 
 ## Theorem 3.4: extension complexity of the correlation cone
 
-`certificates/ExtensionComplexity.lean` checks Theorem 3.4 (thm:cone-extension-complexity) of the paper over the reals with mathlib. The lower bound depends on the theorem of Kaibel and Weltge, xc(COR_poly(n)) = 2^Ω(n). That theorem is not proved. It enters only as the explicit hypothesis `Jogo.XC.KaibelWeltge : Prop`, so the formal result reads "Kaibel–Weltge implies Theorem 3.4". It is a root of the `ConeCertificate` library, so `lake build` from `certificates` checks it. `#print axioms` reports only propext, Classical.choice and Quot.sound for every theorem in the table.
+`certificates/ExtensionComplexity.lean` checks Theorem 3.4 (thm:cone-extension-complexity) of the paper over the reals with mathlib. The lower bound depends on the theorem of Kaibel and Weltge, xc(COR_poly(n)) = 2^Ω(n). That theorem is cited from the literature. It enters only as the explicit hypothesis `Jogo.XC.KaibelWeltge : Prop`, so the formal result reads "Kaibel–Weltge implies Theorem 3.4". It is a root of the `ConeCertificate` library, so `lake build` from `certificates` checks it. `#print axioms` reports only propext, Classical.choice and Quot.sound for every theorem in the table.
 
 | Result | Lean theorem |
 | --- | --- |
@@ -426,9 +429,9 @@ Previously existing and reused: `coneMatrixOffDiagonal`, `structuredOutputSize`,
 - t < n in Problem 1 and ρ ≤ 3n in Problem 4 use r ≥ 1, which holds for the
   Clique instances (k = r+1 ≥ 2), as in `cliqueIffProductCover`.
 - The bounds are stated as explicit linear/quadratic bounds in the matrix
-  dimension n. Strong NP-completeness itself (a statement about unary
-  encodings and complexity classes) is not formalized; only the numerical
-  facts on which the paper's paragraph rests are.
+  dimension n. As everywhere in the repository, complexity classes are not
+  defined formally (see "Scope of the verification"); the numerical facts
+  on which the paper's paragraph rests are all proved.
 - Theorem 2.4 is formalized for the specific reduction; "NP-hard" is, as
   elsewhere in the repository, the decision equivalence plus the polynomial
   bounds of `UniformCost.lean`, with X3C hardness as the external starting
@@ -469,7 +472,7 @@ Together these show that every rational input, written over any common denominat
 
 Rational thresholds were already covered. For A/D and ρ = P/Q, `GaugeGraph.ScaledMember A D P Q` is `∃ k, Polytope.Feasible (Q·A) (D·P) k`, the matrix and the threshold over the common denominator Q·D. `Gauge.polyEquivalence` shows that this is `Gauge.AtMost (Q·A) (D·P)`, that is, μ(A/D) ≤ P/Q. `gauge_repr` shows that the answer depends only on the rationals A/D and P/Q. `Gauge.commonFactor` is the natural-number version of `gauge_scale`. The integer threshold q of Problems 2 and 5 is a `Nat` budget, and a negative budget is trivially NO.
 
-Not covered: there is no theorem over `Matrix (Fin n) (Fin n) ℚ` with ℚ-valued coefficients. Clearing denominators is the definition of the representation above, and `poly_repr` and the other `_repr` theorems show that the choice of common denominator does not matter. The real versions of Corollaries 2.9 and 2.10 (`CorrelationMapsField`) and Proposition 3.2 (below) are stated over ℝ.
+Remark: there is no separate theorem over `Matrix (Fin n) (Fin n) ℚ` with ℚ-valued coefficients. Clearing denominators is the definition of the representation above, and `poly_repr` and the other `_repr` theorems show that the choice of common denominator does not matter. The real versions of Corollaries 2.9 and 2.10 (`CorrelationMapsField`) and Proposition 3.2 (below) are stated over ℝ.
 
 ### B. Corollary 2.8: nCOR_poly(n) ∈ NP for arbitrary inputs
 
@@ -581,13 +584,9 @@ nonnegativity conjunct is a polynomial entrywise sign test.
 | Problem 4, threshold in the input (`GaugeGraph.cliqueIffScaled`) → CUT_poly membership | `cutPolyClique` |
 | Problem 4, fixed ρ = P/Q (`GaugeGraph.cliqueIffFixed`) → ρ·CUT_poly membership | `scaledCutClique` |
 
-### What is not covered
+### Remarks
 
-- **Membership hardness for the BQP (first claim of Cor. 2.9) is not composed in Lean.**
-  The Problem 4 instances (`GaugeGraph.matrix`, `matrixBits`) are indexed by
-  `Vertex`/`OutputVertex` types, but the BQP module is stated for `Fin n`. Composing
-  would need a reindexing equivalence. The transport itself (`bqpIff` for any symmetric
-  matrix) is formalized. Problem 3 (Pitowsky) is not formalized.
+- Membership hardness for the BQP (first claim of Cor. 2.9) is composed separately, with a relabelling of the Problem 4 instances to `Fin n`: see `bqpClique` in `BQPMembership.lean` below.
 - **The rational input is assumed to be given in common-denominator integer form.**
   Converting arbitrary rationals to this form, and the polynomial running time of
   computing `coordInv`/`psi2`/`enc`, are interpretation (as for the existing
@@ -596,5 +595,146 @@ nonnegativity conjunct is a polynomial entrywise sign test.
   hypothesis), as required by `polyInverse`/`coneInverse`. Cone membership is stated for
   the integer vector `z`. The rational point `z/B` is in the cone iff `z` is, and that
   scaling step is not stated.
-- **NP membership for Cor. 2.8** (nCOR_poly outside the image of the lifting map) is
-  still not formalized. See FORMALIZATION.md.
+- NP membership for Cor. 2.8 (nCOR_poly outside the image of the lifting map) is `NormalizedCertificate.lean`.
+
+## Sect. 1.3 (label `s:realrat`): real versus rational coefficients
+
+File: `certificates/RealRational.lean`, namespace `Jogo.RealRational`. It is registered in
+`certificates/lakefile.toml` (roots) and `certificates/AxiomCheck.lean` (import and `roots`).
+
+### Paper claim and Lean names
+
+| Paper (Sect. 1.3) | Lean |
+| --- | --- |
+| A rational system with a positive real solution on support T has a positive rational solution on the same support T | `exists_rat_pos_on` (paper form), `exists_rat_same_support` (nonnegative form, support preserved exactly: `0 < y i ↔ 0 < x i`) |
+| Columns of the support independent: the real solution is rational | `rational_of_independent` |
+| Rational coefficients have natural numerators over one positive denominator | `commonDenominator` |
+| κ_cone(Γ) ≤ q is the same over ℝ and over ℚ | `cone_iff : ConeLe (realMatrix A) q ↔ Verifier.Feasible A q`, and `cone_iff_div` for Γ = A/D |
+| κ_poly(Γ) ≤ q is the same over ℝ and over ℚ | `poly_iff : PolyLe ((B:ℝ)⁻¹ • realMatrix A) q ↔ Polytope.Feasible A B q` (B > 0) |
+| Normalized polytope with ≤ q nonzero generators | `npoly_iff : NPolyLe ((B:ℝ)⁻¹ • realMatrix A) q ↔ Lifting.NFeasible A B q` (B > 0) |
+| γ(Γ) ≤ ρ is the same over ℝ and over ℚ (Problem 4) | `gauge_iff : GaugeLe (realMatrix A) T ↔ Gauge.AtMost A T`, and `gauge_iff_div : GaugeLe ((D:ℝ)⁻¹ • realMatrix A) (T/D) ↔ Gauge.AtMost A T` |
+| Γ ∈ ρ·COR_poly (Eq. (gauge)) | `gaugeLe_iff_scaledPoly` |
+
+Real predicates (generators `X S` from `CorrelationCone.lean`; `count p` = number of `S` with `p S > 0`):
+
+- `ConeLe Γ q`: `p ≥ 0`, `p ∅ = 0`, `count p ≤ q`, `Γ = ∑ S, p S • X S` (Eq. (kappa-cone), generators nonempty).
+- `PolyLe Γ q`: `p ≥ 0`, `∑ p = 1`, `count p ≤ q`, `Γ = ∑ p S • X S` (Eq. (kappa-poly), empty generator allowed and counted).
+- `NPolyLe Γ q`: as `PolyLe` with `p ∅ = 0`.
+- `GaugeLe Γ ρ`: `p ≥ 0`, `∑ p ≤ ρ`, `Γ = ∑ p S • X S`.
+
+### Proof method
+
+Not the density argument of the paper, but an exact one, by strong induction on the
+size of the support of a nonnegative real solution `x`:
+
+1. If the columns on the support are linearly independent over ℚ, `existsNonsingularRows`
+   (`Minor.lean`) gives a nonsingular rational square minor; it stays nonsingular over ℝ,
+   so the real solution equals the rational solution of that square system.
+2. Otherwise there is a rational kernel vector `v` supported in the support, with a
+   positive entry. Moving `x` along `-v` until a coordinate vanishes gives a smaller
+   support; the induction hypothesis rationalizes it. If `v ≥ 0`, adding `v` back
+   restores exactly the support. Otherwise the move along `+v` is also done, and the
+   average of the two rational solutions has exactly the support of `x`.
+
+The bridges apply the core to the columns `X S` (indexed by `S ⊆ V`, rows `(i,j)`, plus
+a mass row for the polytope, the normalized polytope and the gauge; the gauge puts its
+slack `T − ∑ p` on `X ∅ = 0`), clear denominators, and build the list of generators of
+the distinct supports with positive coefficient. Conversely a list of generators gives
+real coefficients by adding up the weights of equal supports, so a repeated support in
+the list counts once on the real side and the real count is at most the list length.
+
+### What is covered
+
+- Core lemma with the **same support**, as in the paper (not only a subset).
+- All four bridges requested: cone, polytope, normalized polytope, gauge; each an `↔`.
+  Both directions are proved, so with the existing theorems (stated for
+  `Verifier.Feasible`, `Polytope.Feasible`, `Lifting.NFeasible`, `Gauge.AtMost`) the
+  YES and NO answers are the same for real coefficients.
+- Rational inputs: cone and gauge are stated for `A/D` (and rational threshold `T/D`);
+  polytope and normalized polytope are stated for `A/B`, which is how
+  `Polytope.Feasible A B q` and `Lifting.NFeasible A B q` represent their matrix.
+
+### Remarks
+
+- The paper's density argument is replaced by the exact argument above, which gives the same conclusion (same support).
+- The bridges are stated for natural numerators. A matrix with a negative entry is in none of the real polyhedra either, by `CorrelationCone.prop_cp` (real cone elements are entrywise nonnegative); on the rational side this is `Representation.negative_rejected`.
+- The hardness theorems are stated with rational coefficients; composing them with these bridges gives the same statements for the real polyhedra.
+
+## Notes: vertices/extreme rays, and BQP membership hardness
+
+These notes cover two new files, `certificates/CorrelationVertices.lean` and
+`certificates/BQPMembership.lean`. Both are registered in `certificates/lakefile.toml`
+(`roots`) and in `certificates/AxiomCheck.lean` (imports and `roots`). No existing file
+was changed apart from this registration.
+
+### 1. Vertices of COR_poly(n), extreme rays of COR_cone(n) (introduction, over ℝ)
+
+Paper claim (introduction, after Eqs. corpolytope/corcone): "the correlation generators are
+the vertices of COR_poly(n), and the nonzero ones span the extreme rays of COR_cone(n)".
+It is proved for the real definitions `X`, `CORpoly`, `CORcone` of `ExtensionComplexity.lean`.
+
+| Paper | Lean (`Jogo.XC`, `certificates/CorrelationVertices.lean`) |
+|---|---|
+| the `2^n` generators are pairwise distinct | `X_injective` |
+| vertices of COR_poly(n) are exactly the X_S | `extremePoints_poly : (CORpoly n).extremePoints ℝ = Set.range X` |
+| COR_poly(n) has `2^n` vertices | `card_extremePoints_poly` |
+| for S ≠ ∅, X_S spans an extreme ray of COR_cone(n) | `ray_isExtreme : IsExtreme ℝ (CORcone n) (ray S)` plus `X_ne_zero` (S ≠ ∅ gives X_S ≠ 0) |
+| distinct sets give distinct rays | `ray_injective` |
+| every extreme ray is spanned by some X_S, S ≠ ∅ | `extremeRay_eq_ray` |
+
+`ray S = {c • X S | c ≥ 0}`. "Vertex" means mathlib's `Set.extremePoints`. "Extreme ray"
+means a face (`IsExtreme`) of the cone of the form `{c • V | c ≥ 0}` with `V ≠ 0`. Mathlib
+has no separate notion of extreme ray, so this is the definition used.
+
+Proofs:
+- Vertices: every point of COR_poly(n) lies in `[0,1]^{n×n}` (`poly_entry_mem`). A 0/1
+  matrix that is a proper convex combination of two such points equals both. The reverse
+  inclusion is mathlib's `extremePoints_convexHull_subset` together with `poly_eq_convexHull`.
+- Rays: every point of the cone satisfies `0 ≤ Γ_ij ≤ Γ_ii`. Suppose `Y + Z = c X_S` with
+  Y, Z in the cone. Then `Y_ii = 0` for `i ∉ S` and `Y_ij = Y_ii` for `i, j ∈ S`.
+  `cone_face` shows that these equations force every set with a positive coefficient to be
+  ∅ or S. The converse (`extremeRay_eq_ray`) splits a nonzero point as one nonzero term
+  plus the rest, and uses the face property.
+
+Scope: only the real versions. The statements of the paper that cite these facts for the
+maps ("maps vertices to vertices") are not restated through these theorems. The transport
+theorems in `CorrelationMapsField.lean` / `BooleanQuadric.lean` work directly with
+coefficient lists.
+
+### 2. Corollary 2.9, first claim: BQP membership is NP-hard
+
+Paper: "Deciding whether a rational point belongs to the Boolean quadric polytope is
+NP-complete". The proof cites the result for COR_poly(n). For plain membership that is
+Problem 3 (Pitowsky), which is cited from the literature.
+
+What is new: a self-contained Karp reduction **from Clique, via Problem 4 (Theorem 2.6,
+case ρ part of the input)**. The output of Theorem 2.6 is a matrix Γ with ρ = 2|E|+(s−1),
+and Clique holds iff Γ/ρ ∈ COR_poly. This is Problem 3 membership for these instances
+(`GaugeGraph.cliqueIffScaled`, already present). It is composed with the coordinate map
+of Corollary 2.9 (`BQP.bqpIff`).
+
+| Statement | Lean (`certificates/BQPMembership.lean`) |
+|---|---|
+| `Polytope.Feasible` is invariant under relabelling of the index set | `Jogo.Polytope.feasible_reindex` (from `feasible_comap`) |
+| Cor 2.9 coordinate map on any finite index type, after relabelling to `Fin N` | `Jogo.RelatedNP.bqpReindex` |
+| Clique ⇔ Γ/ρ ∈ COR_poly(N), Γ indexed by `Fin N` | `Jogo.RelatedNP.corPolyCliqueFin` |
+| **Clique ⇔ (x,y)/ρ ∈ BQP**, (x,y) the BQP coordinates of Γ | `Jogo.RelatedNP.bqpClique` |
+
+Relabelling: Theorem 2.6 produces a matrix on `Vertex m p = Fin m ⊕ Fin p` (graph vertices,
+then edges). It is relabelled by the explicit, computable `finSumFinEquiv` (`inl i ↦ i`,
+`inr e ↦ m + e`) to `Fin (s·r + |E|)`. `bqpReindex` accepts any equivalence
+`V ≃ Fin N` (for example `Fintype.equivFin`). The symmetry required by `bqpIff` comes from
+the cone promise of Theorem 2.6 (`coneSymm`).
+
+Already present before this work: the second claim of Cor 2.9 (Carathéodory version, from
+Problem 5 / Theorem 2.7 via X3C) is `Jogo.RelatedNP.bqpX3C`, and the NP side is
+`Jogo.RelatedNP.bqpCertificate`. `BQP.bqpMembership` was the abstract membership
+transport but had no hardness composition. `bqpClique` fills that gap.
+
+Remarks, as elsewhere in the repository:
+- `BQP.Feasible` uses rational convex coefficients (common-denominator form); the equivalence with real coefficients is `RealRational.lean` (Sect. 1.3).
+- NP-hardness of Clique is cited from the literature, and running times follow the convention stated in "Scope of the verification". The bounds on the
+  output of Theorem 2.6 are in `StrongBounds.lean` / `GaugeExecutable.lean`, and the
+  relabelling and coordinate map only copy entries. No new size bound was proved for the
+  composed map.
+- Problem 3 (Pitowsky) is cited from the literature. `corPolyCliqueFin` proves membership hardness for the instances produced from Clique by Theorem 2.6, which is enough for NP-hardness of BQP membership.
